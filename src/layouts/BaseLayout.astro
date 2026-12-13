@@ -3,14 +3,20 @@ import '../styles/global.css';
 import portfolio from '../../content/portfolio.json';
 const { title, description, image } = Astro.props;
 const siteTitle = title ? `${title} — ${portfolio.site.name}` : portfolio.site.name;
+const email = portfolio.site.email;
+const emailHref = email.startsWith('mailto:') ? email : `mailto:${email}`;
+const path = Astro.url.pathname;
 ---
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0e0e0e" />
+    <meta name="theme-color" content="#f4f2ed" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" />
     <meta name="description" content={description || portfolio.site.description} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={siteTitle} />
@@ -20,18 +26,28 @@ const siteTitle = title ? `${title} — ${portfolio.site.name}` : portfolio.site
   </head>
   <body id="top">
     <header class="site-header" aria-label="Navigasi utama">
-      <a class="brand" href="/" aria-label="Kembali ke beranda">{portfolio.site.name}</a>
+      <a class="brand" href="/" aria-label="Kembali ke beranda">
+        <span class="brand-mark">AJ</span>
+        <span class="brand-name">{portfolio.site.name}</span>
+      </a>
       <nav>
-        <a href="/#contents">SERIES</a>
-        <a href="/about/">ABOUT</a>
+        <a href="/#series" aria-current={path.startsWith('/series') ? 'page' : undefined}>Series</a>
+        <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+        <a href={emailHref} class="nav-contact">Contact</a>
       </nav>
     </header>
     <slot />
     <footer class="site-footer">
-      <p>© {new Date().getFullYear()} {portfolio.site.name}</p>
-      <div>
-        <a href={portfolio.site.instagram} target="_blank" rel="noreferrer">Instagram</a>
-        <a href={portfolio.site.email}>Email</a>
+      <div class="footer-lead">
+        <p class="footer-title">Let’s make something quiet and true.</p>
+        <a class="footer-mail" href={emailHref}>{email.replace('mailto:', '')}</a>
+      </div>
+      <div class="footer-meta">
+        <p>© {new Date().getFullYear()} {portfolio.site.name}</p>
+        <div>
+          <a href={portfolio.site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+          <a href={emailHref}>Email</a>
+        </div>
       </div>
     </footer>
   </body>

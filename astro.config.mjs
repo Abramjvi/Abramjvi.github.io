@@ -1,7 +1,13 @@
 import { defineConfig } from 'astro/config';
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   output: 'static',
   build: { format: 'directory' },
-  vite: { build: { cssMinify: true } }
+  integrations: [react()],
+  vite: {
+    plugins: [tailwindcss()],
+    build: { cssMinify: true }
+  }
 });
