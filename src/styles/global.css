@@ -116,9 +116,13 @@ button { font: inherit; }
   .scroll-cue { display: none; }
   .contents { padding-top: 44px; }
   .section-heading h2 { font-size: 48px; }
-  .series-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
-  .series-card-top, .series-card-bottom { height: 42px; padding: 0 8px; }
-  .series-card-bottom h3 { font-size: 14px; }
+  .series-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .series-card-top { height: 34px; }
+  .series-card-top, .series-card-bottom { padding: 0 6px; }
+  .series-card-top span:first-child { font-size: 16px; }
+  .series-card img { aspect-ratio: 1 / 1; }
+  .series-card-bottom { height: 38px; }
+  .series-card-bottom h3 { font-size: 11px; }
   .series-card-bottom span { display: none; }
   .series-hero { min-height: 70svh; grid-template-columns: 60px 1fr; gap: 12px; padding-top: 100px; }
   .series-number { font-size: 72px; }
@@ -131,7 +135,11 @@ button { font: inherit; }
   .block-split { grid-template-columns: 1fr; }
   .block-split .block-images { order: 1; }
   .block-copy { order: 2; min-height: 260px; }
-  .photo-button img { min-height: 220px; }
+  .block-full img { height: 52svh; min-height: 0; }
+  .block-pair img, .block-grid img { aspect-ratio: 4 / 5; height: auto; min-height: 0; }
+  .block-trio .block-images { aspect-ratio: 4 / 3; }
+  .block-trio img { height: 100%; min-height: 0; }
+  .block-split img { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
   .series-nav { grid-template-columns: 1fr 1fr; }
   .series-nav .contents-link { display: none; }
   .series-nav a { min-height: 110px; }
@@ -143,6 +151,19 @@ button { font: inherit; }
   .about-grid { grid-template-columns: 1fr; }
   .about-image img { height: 480px; }
   .site-footer { align-items: start; flex-direction: column; gap: 20px; }
+}
+
+@media (max-width: 480px) {
+  .series-card img {
+    width: 100%;
+    height: calc((100vw - 44px) / 3);
+    aspect-ratio: 1 / 1;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .series-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .series-card img { height: 52vw; aspect-ratio: 4 / 5; }
 }
 
 @media (prefers-reduced-motion: reduce) {
