@@ -25,6 +25,32 @@ const path = Astro.url.pathname;
     <title>{siteTitle}</title>
   </head>
   <body id="top">
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient-blob ambient-blob--warm"></span>
+      <span class="ambient-blob ambient-blob--ochre"></span>
+      <span class="ambient-plane"></span>
+      <span class="ambient-plane ambient-plane--2"></span>
+      <span class="ambient-beam"></span>
+      <svg class="ambient-leaves" viewBox="0 0 400 620" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <mask id="leaf-cuts" maskContentUnits="objectBoundingBox">
+            <rect width="1" height="1" fill="white" />
+            <path d="M.5 .42 L.06 .28 M.5 .5 L.02 .52 M.5 .58 L.12 .78 M.5 .42 L.94 .28 M.5 .5 L.98 .52 M.5 .58 L.88 .78" stroke="black" stroke-width=".05" />
+            <circle cx=".3" cy=".42" r=".035" fill="black" />
+            <circle cx=".7" cy=".44" r=".03" fill="black" />
+          </mask>
+          <path id="leaf" d="M50 96 C18 82 1 56 5 33 C9 10 32 1 50 18 C68 1 91 10 95 33 C99 56 82 82 50 96 Z" mask="url(#leaf-cuts)" />
+        </defs>
+        <g class="leaf-plant">
+          <path d="M210 620 C205 520 190 420 150 300" class="leaf-stem" />
+          <path d="M214 620 C222 500 250 380 300 250" class="leaf-stem" />
+          <path d="M208 620 C200 560 150 470 80 420" class="leaf-stem" />
+          <g class="leaf-sway leaf-sway--a"><use href="#leaf" transform="translate(150 300) rotate(-24) scale(1.55) translate(-50 -96)" /></g>
+          <g class="leaf-sway leaf-sway--b"><use href="#leaf" transform="translate(300 250) rotate(28) scale(1.75) translate(-50 -96)" /></g>
+          <g class="leaf-sway leaf-sway--c"><use href="#leaf" transform="translate(80 420) rotate(-62) scale(1.2) translate(-50 -96)" /></g>
+        </g>
+      </svg>
+    </div>
     <header class="site-header" aria-label="Navigasi utama">
       <a class="brand" href="/" aria-label="Kembali ke beranda">
         <span class="brand-mark">AJ</span>
