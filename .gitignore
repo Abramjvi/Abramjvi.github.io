@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+gh/
+mingit/
+gh.zip
+mingit.zip
+.DS_Store
+*.log

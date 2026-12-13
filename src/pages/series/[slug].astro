@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import portfolio from '../../../content/portfolio.json';
+
+export function getStaticPaths() {
+  return portfolio.series.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const index = portfolio.series.findIndex((entry) => entry.slug === item.slug);
+const previous = portfolio.series[(index - 1 + portfolio.series.length) % portfolio.series.length];
+const next = portfolio.series[(index + 1) % portfolio.series.length];
+---
+<BaseLayout title={item.title} description={item.description} image={item.cover}>
+  <main class="series-page">
+    <header class="series-hero">
+      <p class="series-number">{item.number}</p>
+      <div>
+        <p class="eyebrow">{item.location} · {item.year}</p>
+        <h1>{item.title}</h1>
+      </div>
+      <p class="series-description">{item.description}</p>
+    </header>
+
+    <div class="photo-blocks">
+      {item.blocks.map((block, blockIndex) => (
+        <section class={`photo-block block-${block.layout}`}>
+          {block.layout === 'split' && block.text && (
+            <aside class="block-copy"><p>{block.text}</p><span>{String(blockIndex + 1).padStart(2, '0')}</span></aside>
+          )}
+          <div class="block-images">
+            {block.photos.map((photo, photoIndex) => {
+              const absoluteIndex = item.blocks.slice(0, blockIndex).reduce((count, entry) => count + entry.photos.length, 0) + photoIndex;
+              const globalId = `${item.slug}-${absoluteIndex + 1}`;
+              return (
+                <button class="photo-button" type="button" data-photo={globalId} data-src={`/photos/${photo}`} data-caption={`${item.title} · ${item.location} · ${item.year}`} aria-label={`Buka foto ${absoluteIndex + 1} dari seri ${item.title}`}>
+                  <img src={`/photos/${photo}`} alt={`${item.title} — ${item.location}, ${item.year}, foto ${absoluteIndex + 1}`} width="1600" height="1100" loading={blockIndex === 0 ? 'eager' : 'lazy'} />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </div>
+
+    <nav class="series-nav" aria-label="Navigasi seri">
+      <a href={`/series/${previous.slug}/`}><span>← Previous</span><strong>{previous.title}</strong></a>
+      <a href="#top" class="contents-link"><span>Index</span><strong>Contents</strong></a>
+      <a href={`/series/${next.slug}/`}><span>Next →</span><strong>{next.title}</strong></a>
+    </nav>
+  </main>
+
+  <dialog class="lightbox" aria-label="Tampilan foto penuh">
+    <button class="lightbox-close" type="button" aria-label="Tutup lightbox">×</button>
+    <button class="lightbox-prev" type="button" aria-label="Foto sebelumnya">←</button>
+    <figure>
+      <img src="" alt="" />
+      <figcaption><span class="lightbox-caption"></span><span class="lightbox-count"></span></figcaption>
+    </figure>
+    <button class="lightbox-next" type="button" aria-label="Foto berikutnya">→</button>
+  </dialog>
+
+  <script is:inline>
+    (() => {
+      const dialog = document.querySelector('.lightbox');
+      const image = dialog?.querySelector('figure img');
+      const caption = dialog?.querySelector('.lightbox-caption');
+      const count = dialog?.querySelector('.lightbox-count');
+      const buttons = [...document.querySelectorAll('.photo-button')];
+      let current = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      if (!dialog || !image) return;
+
+      const open = (index) => {
+        current = index;
+        const button = buttons[current];
+        image.src = button.dataset.src;
+        image.alt = button.querySelector('img').alt;
+        caption.textContent = button.dataset.caption;
+        count.textContent = `${current + 1} / ${buttons.length}`;
+        dialog.showModal();
+        history.replaceState(null, '', `#${button.dataset.photo}`);
+      };
+
+      const close = () => {
+        dialog.close();
+        history.replaceState(null, '', location.pathname);
+      };
+
+      const move = (direction) => open((current + direction + buttons.length) % buttons.length);
+
+      buttons.forEach((button, index) => button.addEventListener('click', () => open(index)));
+      dialog.querySelector('.lightbox-close').addEventListener('click', close);
+      dialog.querySelector('.lightbox-prev').addEventListener('click', () => move(-1));
+      dialog.querySelector('.lightbox-next').addEventListener('click', () => move(1));
+      dialog.addEventListener('click', (event) => { if (event.target === dialog) close(); });
+      dialog.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') move(-1);
+        if (event.key === 'ArrowRight') move(1);
+      });
+      dialog.addEventListener('touchstart', (event) => {
+        touchStartX = event.touches[0].clientX;
+        touchStartY = event.touches[0].clientY;
+      }, { passive: true });
+      dialog.addEventListener('touchend', (event) => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        const deltaY = event.changedTouches[0].clientY - touchStartY;
+        if (deltaY > 90) close();
+        else if (Math.abs(deltaX) > 60) move(deltaX > 0 ? -1 : 1);
+      }, { passive: true });
+
+      const hash = location.hash.slice(1);
+      if (hash) {
+        const index = buttons.findIndex((button) => button.dataset.photo === hash);
+        if (index >= 0) open(index);
+      }
+    })();
+  </script>
+</BaseLayout>

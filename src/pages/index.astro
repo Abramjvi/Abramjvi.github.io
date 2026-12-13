@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import portfolio from '../../content/portfolio.json';
+const series = portfolio.series;
+---
+<BaseLayout title="Portofolio" description={portfolio.site.description} image={portfolio.site.hero}>
+  <main>
+    <section class="hero" aria-label="Cover portofolio">
+      <img src={portfolio.site.hero} alt="Foto unggulan portofolio" width="1920" height="1200" fetchpriority="high" />
+      <div class="hero-shade"></div>
+      <div class="hero-title">
+        <p class="hero-kicker">Selected archive · 2023—2026</p>
+        <h1>PORTFOLIO<br/><span>{portfolio.site.brand}</span></h1>
+        <p class="hero-meta">{portfolio.site.name}</p>
+      </div>
+      <a class="scroll-cue" href="#contents" aria-label="Gulir ke daftar seri"><span>Scroll</span><i></i></a>
+    </section>
+
+    <section class="contents" id="contents">
+      <header class="section-heading">
+        <p>Index / 01—03</p>
+        <h2>CONTENTS</h2>
+      </header>
+      <div class="series-grid">
+        {series.map((item, index) => (
+          <a class="series-card" href={`/series/${item.slug}/`}>
+            <div class="series-card-top">
+              <span>{item.number}</span>
+              <span>{item.year}</span>
+            </div>
+            <img src={item.cover} alt={`Cover seri ${item.title}`} width="900" height="1100" loading={index === 0 ? 'eager' : 'lazy'} />
+            <div class="series-card-bottom">
+              <h3>{item.title}</h3>
+              <span>{item.blocks.reduce((count, block) => count + block.photos.length, 0)} frames</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

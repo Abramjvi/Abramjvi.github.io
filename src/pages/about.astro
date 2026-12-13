@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import portfolio from '../../content/portfolio.json';
+---
+<BaseLayout title="Tentang" description={portfolio.site.bio}>
+  <main class="about-page">
+    <div class="about-number">04</div>
+    <section class="about-intro">
+      <p class="eyebrow">Photographer / Indonesia</p>
+      <h1>ABOUT THE<br/>WORK</h1>
+    </section>
+    <section class="about-grid">
+      <div class="about-image"><img src="/photos/portrait-01.svg" alt="Foto profil fotografer" width="1000" height="1300" /></div>
+      <div class="about-copy">
+        <p class="lead">{portfolio.site.bio}</p>
+        <p>Saya membuat gambar yang mengutamakan waktu, cahaya, dan hubungan manusia dengan tempatnya. Setiap seri disusun sebagai cerita visual, bukan sekadar kumpulan foto.</p>
+        {portfolio.site.gear && <p class="gear">{portfolio.site.gear}</p>}
+        <div class="contact-actions">
+          <a href={portfolio.site.instagram} target="_blank" rel="noreferrer">Instagram <span>↗</span></a>
+          <a href={portfolio.site.email}>Email <span>→</span></a>
+          {portfolio.site.whatsapp && <a href={portfolio.site.whatsapp} target="_blank" rel="noreferrer">WhatsApp <span>→</span></a>}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

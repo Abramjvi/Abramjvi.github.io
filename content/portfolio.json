@@ -1,0 +1,59 @@
+{
+  "site": {
+    "name": "ABRAM JANUAR PUTRA WIBOWO",
+    "brand": "PHOTOGRAPHY",
+    "tagline": "Moments of Life 2023–2026",
+    "accent": "#F2C230",
+    "hero": "/photos/city01.jpg",
+    "instagram": "https://instagram.com/username",
+    "email": "abramjvi@gmail.com",
+    "whatsapp": "",
+    "bio": "Fotografer independen yang tertarik pada cahaya, manusia, dan ruang-ruang yang berubah.",
+    "description": "Portofolio fotografi editorial dan dokumenter.",
+    "gear": "Sony · 35mm · 85mm"
+  },
+  "series": [
+    {
+      "slug": "landscape",
+      "title": "Landscape",
+      "number": "01",
+      "year": "2025",
+      "location": "Alam Indonesia",
+      "description": "Eksplorasi gua, laut, dan ruang terbuka melalui cahaya dan tekstur alam.",
+      "cover": "/photos/cave01.jpg",
+      "blocks": [
+        { "layout": "full", "photos": ["cave01.jpg"] },
+        { "layout": "pair", "photos": ["cav02.jpg", "sea01.jpg"] },
+        { "layout": "trio", "photos": ["jogja.jpg", "utama.jpg", "cave01.jpg"] }
+      ]
+    },
+    {
+      "slug": "street",
+      "title": "Street",
+      "number": "02",
+      "year": "2025",
+      "location": "Indonesia",
+      "description": "Kota di malam hari, lampu, gedung, dan ritme ruang urban.",
+      "cover": "/photos/city01.jpg",
+      "blocks": [
+        { "layout": "full", "photos": ["city01.jpg"] },
+        { "layout": "pair", "photos": ["city02.jpg", "city03.jpg"] },
+        { "layout": "grid", "photos": ["restaurant01.jpg", "pizza.jpg", "utama.jpg"] }
+      ]
+    },
+    {
+      "slug": "night",
+      "title": "Night",
+      "number": "03",
+      "year": "2026",
+      "location": "Indoor & Outdoor",
+      "description": "Pencahayaan buatan dan atmosfer malam dalam ruangan maupun panggung terbuka.",
+      "cover": "/photos/concert01.jpg",
+      "blocks": [
+        { "layout": "split", "photos": ["concert01.jpg"], "text": "Cahaya membentuk suasana dan mengubah ruang menjadi panggung." },
+        { "layout": "pair", "photos": ["concert02.jpg", "jellyfish.jpg"] },
+        { "layout": "grid", "photos": ["restaurant01.jpg", "pizza.jpg", "city03.jpg"] }
+      ]
+    }
+  ]
+}

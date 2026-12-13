@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+import portfolio from '../../content/portfolio.json';
+const { title, description, image } = Astro.props;
+const siteTitle = title ? `${title} — ${portfolio.site.name}` : portfolio.site.name;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e0e0e" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description || portfolio.site.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={siteTitle} />
+    <meta property="og:description" content={description || portfolio.site.description} />
+    {image && <meta property="og:image" content={image} />}
+    <title>{siteTitle}</title>
+  </head>
+  <body id="top">
+    <header class="site-header" aria-label="Navigasi utama">
+      <a class="brand" href="/" aria-label="Kembali ke beranda">{portfolio.site.name}</a>
+      <nav>
+        <a href="/#contents">SERIES</a>
+        <a href="/about/">ABOUT</a>
+      </nav>
+    </header>
+    <slot />
+    <footer class="site-footer">
+      <p>© {new Date().getFullYear()} {portfolio.site.name}</p>
+      <div>
+        <a href={portfolio.site.instagram} target="_blank" rel="noreferrer">Instagram</a>
+        <a href={portfolio.site.email}>Email</a>
+      </div>
+    </footer>
+  </body>
+</html>
