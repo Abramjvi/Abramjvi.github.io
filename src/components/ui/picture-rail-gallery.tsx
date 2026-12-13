@@ -62,7 +62,7 @@ const MARGIN = 0.05;
 const EDGE = 36;
 const RAIL_MIN_UNIT = 90;
 const RAIL_MAX_UNIT = 150;
-const CAROUSEL_MAX_UNIT = 128;
+const CAROUSEL_MAX_UNIT = 150;
 const LIFT_SCALE = 0.06;
 /**
  * Chromium rasterizes a layer under a rotated perspective transform at about 1 CSS px, so a lifted print went soft on
@@ -146,7 +146,7 @@ function layoutFor(shapes: Shape[], drops: number[], width: number): Layout {
   const maxW = shapes.reduce((m, s) => Math.max(m, s.w), 0);
   const fit = n ? (width - 2 * EDGE) / (sumW + Math.max(0, n - 1) * GAP + 2 * BREATH + maxW * (LIFT_GROW - 1)) : RAIL_MAX_UNIT;
   const carousel = fit < RAIL_MIN_UNIT;
-  const unit = carousel ? clamp(width * 0.2, 92, CAROUSEL_MAX_UNIT) : Math.min(RAIL_MAX_UNIT, fit);
+  const unit = carousel ? clamp(width * 0.34, 92, CAROUSEL_MAX_UNIT) : Math.min(RAIL_MAX_UNIT, fit);
   const railTop = 6;
   const railT = Math.round(clamp(unit * 0.11, 9, 16));
   const pivotY = railTop + railT + Math.round(unit * 0.045) + 2;

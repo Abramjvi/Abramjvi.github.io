@@ -226,7 +226,17 @@ button { font: inherit; }
   .brand-name { display: none; }
   .site-header nav { gap: 18px; }
   .site-header nav .nav-contact { padding: 6px 12px; }
-  .intro { padding-top: 40px; }
+  /* Mobile: name first, then the photos straight away, then bio and facts. */
+  .home { display: flex; flex-direction: column; }
+  .intro { display: contents; }
+  .intro-main { order: 1; padding: 28px var(--gutter) 8px; }
+  .wall { order: 2; padding-bottom: 8px; }
+  .intro-side { order: 3; padding: 28px var(--gutter) 8px; }
+  .series-index { order: 4; }
+  .intro .eyebrow { margin-bottom: 10px; }
+  .intro h1 { font-size: clamp(40px, 11.5vw, 52px); }
+  .wall-frame { min-height: 300px; border-top: 0; }
+  .intro-bio { font-size: 17px; }
   .series-hero { grid-template-columns: 56px 1fr; gap: 12px; }
   .series-number { font-size: 52px; }
   .series-description { grid-column: 1 / 3; }
